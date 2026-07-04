@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stadtklause Berlin - Urige Berliner Kneipe</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for rustic headlines, Inter for cozy modern body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tavern: {
+                            50: '#fbf9f4',
+                            100: '#f5efe0',
+                            200: '#e6dac1',
+                            300: '#cfbc97',
+                            400: '#b5976c',
+                            500: '#9e7b4f',
+                            600: '#87623d',
+                            700: '#6c4b31',
+                            800: '#553c2a',
+                            900: '#302118',
+                            950: '#1b120c',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1b120c; /* Deep tavern warm black */
+            color: #f5efe0; /* Cream text */
+        }
+        
+        .rustic-border {
+            border-image: linear-gradient(to right, #87623d, #cfbc97, #87623d) 1;
+        }
+
+        /* Custom scrollbar to keep tavern theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1b120c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #553c2a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #87623d;
+        }
+
+        /* Custom glow animation for the pub lighting */
+        @keyframes pub-glow {
+            0%, 100% { opacity: 0.8; filter: drop-shadow(0 0 15px rgba(245, 158, 11, 0.4)); }
+            50% { opacity: 1; filter: drop-shadow(0 0 25px rgba(245, 158, 11, 0.7)); }
+        }
+        .lantern-glow {
+            animation: pub-glow 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden selection:bg-gold-500 selection:text-tavern-950">
+
+    <script>
+        // Cozy beer glass clink sound generator using Web Audio API
+        const playClinkSound = () => {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                
+                // First high metal clink
+                const osc1 = ctx.createOscillator();
+                const gain1 = ctx.createGain();
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(1200, ctx.currentTime);
+                osc1.frequency.exponentialRampToValueAtTime(800, ctx.currentTime + 0.3);
+                gain1.gain.setValueAtTime(0.15, ctx.currentTime);
+                gain1.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                
+                // Second resonant hum
+                const osc2 = ctx.createOscillator();
+                const gain2 = ctx.createGain();
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(320, ctx.currentTime);
+                osc2.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.5);
+                gain2.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain2.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
+
+                osc1.connect(gain1);
+                gain1.connect(ctx.destination);
+                osc2.connect(gain2);
+                gain2.connect(ctx.destination);
+
+                osc1.start();
+                osc2.start();
+                osc1.stop(ctx.currentTime + 0.4);
+                osc2.stop(ctx.currentTime + 0.6);
+            } catch (e) {
+                console.log("Audio not allowed yet by user interaction.");
+            }
+        };
+    </script>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-tavern-950/90 backdrop-blur-md border-b border-tavern-800/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand -->
+                <a href="#" class="flex items-center space-x-3 group" onclick="playClinkSound()">
+                    <div class="p-2.5 bg-tavern-900 rounded-lg border border-tavern-700/50 group-hover:border-gold-500 transition-colors">
+                        <svg class="w-8 h-8 text-gold-500 lantern-glow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <!-- Beer Mug Graphic SVG -->
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-11.314l.707.707m11.314 11.314l.707-.707M15 11h2a2 2 0 110 4h-2M8 9h8a1 1 0 011 1v8a2 2 0 01-2 2H10a2 2 0 01-2-2V10a1 1 0 011-1z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-2xl font-bold tracking-wider text-tavern-100 group-hover:text-gold-400 transition-colors">Stadtklause</span>
+                        <span class="block text-[10px] tracking-widest uppercase text-tavern-400">Kreuzberg · Berlin</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-tavern-200 hover:text-gold-400 transition-colors font-medium text-sm uppercase tracking-wider" data-en="Our Story" data-de="Geschichte">Geschichte</a>
+                    <a href="#menu" class="text-tavern-200 hover:text-gold-400 transition-colors font-medium text-sm uppercase tracking-wider" data-en="Menu" data-de="Speisekarte">Speisekarte</a>
+                    <a href="#reviews" class="text-tavern-200 hover:text-gold-400 transition-colors font-medium text-sm uppercase tracking-wider" data-en="Reviews" data-de="Bewertungen">Bewertungen</a>
+                    <a href="#contact" class="text-tavern-200 hover:text-gold-400 transition-colors font-medium text-sm uppercase tracking-wider" data-en="Find Us" data-de="Anfahrt & Kontakt">Anfahrt & Kontakt</a>
+                </div>
+
+                <!-- Right Side Actions: Language Toggle + Booking CTAs -->
+                <div class="hidden lg:flex items-center space-x-6">
+                    <!-- Dual-Language Toggle Button -->
+                    <div class="inline-flex rounded-md p-1 bg-tavern-900 border border-tavern-800">
+                        <button onclick="setLanguage('de')" id="lang-de-btn" class="px-3 py-1 text-xs font-bold rounded-md bg-gold-600 text-tavern-950 transition-all">DE</button>
+                        <button onclick="setLanguage('en')" id="lang-en-btn" class="px-3 py-1 text-xs font-medium rounded-md text-tavern-300 hover:text-tavern-100 transition-all">EN</button>
+                    </div>
+
+                    <!-- Sticky Reservation Button -->
+                    <a href="#reserve" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-tavern-700 to-tavern-800 border border-tavern-500 hover:border-gold-500 hover:from-tavern-600 hover:to-tavern-700 transition-all duration-200 text-sm font-semibold tracking-wide text-tavern-100 shadow-md flex items-center gap-2" onclick="playClinkSound()">
+                        <i class="fa-solid fa-utensils text-gold-400"></i>
+                        <span data-en="Table Booking" data-de="Tisch reservieren">Tisch reservieren</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden space-x-4">
+                    <!-- Mobile Lang Switcher -->
+                    <div class="inline-flex rounded-md p-0.5 bg-tavern-900 border border-tavern-800">
+                        <button onclick="setLanguage('de')" class="lang-de-btn-mobile px-2 py-0.5 text-xs font-bold rounded-md bg-gold-600 text-tavern-950">DE</button>
+                        <button onclick="setLanguage('en')" class="lang-en-btn-mobile px-2 py-0.5 text-xs font-medium rounded-md text-tavern-300">EN</button>
+                    </div>
+                    <button id="mobile-menu-toggle" class="p-2 text-tavern-200 hover:text-gold-400 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-tavern-950/95 border-b border-tavern-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-tavern-100 hover:text-gold-400 font-medium tracking-wide" data-en="Our Story" data-de="Geschichte">Geschichte</a>
+            <a href="#menu" class="block py-2 text-tavern-100 hover:text-gold-400 font-medium tracking-wide" data-en="Menu" data-de="Speisekarte">Speisekarte</a>
+            <a href="#reviews" class="block py-2 text-tavern-100 hover:text-gold-400 font-medium tracking-wide" data-en="Reviews" data-de="Bewertungen">Bewertungen</a>
+            <a href="#contact" class="block py-2 text-tavern-100 hover:text-gold-400 font-medium tracking-wide" data-en="Find Us" data-de="Anfahrt & Kontakt">Anfahrt & Kontakt</a>
+            <a href="#reserve" class="block py-3 text-center rounded-lg bg-gold-600 text-tavern-950 font-bold tracking-wider" data-en="Reserve a Table" data-de="Tisch reservieren" onclick="playClinkSound()">Tisch reservieren</a>
+        </div>
+    </nav>
+
+    <!-- Hero / Intro -->
+    <header class="relative pt-32 pb-24 md:pt-40 md:pb-36 overflow-hidden flex items-center justify-center">
+        <!-- Ambient Warm Tavern Background & Grain Overlay -->
+        <div class="absolute inset-0 z-0 bg-cover bg-center opacity-30 mix-blend-overlay scale-105 transition-transform duration-1000" style="background-image: url('https://images.unsplash.com/photo-1590846083693-f23fdede3a7e?q=80&w=1920&auto=format&fit=crop');"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-tavern-950 via-tavern-950/80 to-transparent z-0"></div>
+
+        <!-- Hero Content Box -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+            <!-- Alert Badge: Cash Only -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-950/90 border border-gold-500/50 text-gold-400 text-xs font-bold tracking-widest uppercase mb-6 animate-pulse">
+                <i class="fa-solid fa-wallet"></i>
+                <span data-en="IMPORTANT: CASH ONLY!" data-de="WICHTIG: NUR BARZAHLUNG!">WICHTIG: NUR BARZAHLUNG!</span>
+            </div>
+
+            <!-- Title & Slogan -->
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-black text-tavern-100 tracking-tight leading-none mb-6">
+                Stadtklause
+            </h1>
+            <p class="font-serif italic text-lg md:text-2xl text-tavern-300 max-w-3xl mx-auto mb-8 font-light leading-relaxed">
+                <span data-en="“Crispy Schnitzel, delicious draught beers & lively neighborhood vibes in a cozy, authentic Berlin tavern.”" data-de="„Knusprige Schnitzel, frisch gezapftes Bier & lebendige Nachbarschaftsatmosphäre in einer traditionsreichen Berliner Altberliner Kneipe.“">„Knusprige Schnitzel, frisch gezapftes Bier & lebendige Nachbarschaftsatmosphäre in einer traditionsreichen Berliner Altberliner Kneipe.“</span>
+            </p>
+
+            <!-- Quick Stats Badges -->
+            <div class="flex flex-wrap justify-center items-center gap-4 md:gap-8 mb-10 text-sm">
+                <div class="flex items-center gap-2 bg-tavern-900/80 backdrop-blur-sm px-4 py-2 rounded-lg border border-tavern-800">
+                    <span class="text-gold-400 font-bold flex items-center gap-0.5">
+                        4.4 <i class="fa-solid fa-star"></i>
+                    </span>
+                    <span class="text-tavern-400" data-en="(2,047 Google Reviews)" data-de="(2.047 Google-Rezensionen)">(2.047 Google-Rezensionen)</span>
+                </div>
+                <div class="flex items-center gap-2 bg-tavern-900/80 backdrop-blur-sm px-4 py-2 rounded-lg border border-tavern-800">
+                    <i class="fa-solid fa-euro-sign text-gold-400"></i>
+                    <span class="text-tavern-300">€10–20</span>
+                    <span class="text-tavern-500" data-en="per person" data-de="pro Person">pro Person</span>
+                </div>
+                <div class="flex items-center gap-2 bg-tavern-900/80 backdrop-blur-sm px-4 py-2 rounded-lg border border-tavern-800">
+                    <i class="fa-solid fa-location-dot text-gold-400 animate-bounce"></i>
+                    <span class="text-tavern-300">Kreuzberg, Berlin</span>
+                </div>
+            </div>
+
+            <!-- CTA Actions -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-tavern-950 font-extrabold tracking-wider uppercase rounded-xl transition-all duration-300 shadow-lg hover:shadow-gold-500/20 text-center" onclick="playClinkSound()">
+                    <span data-en="Explore the Menu" data-de="Speisekarte ansehen">Speisekarte ansehen</span>
+                </a>
+                <a href="#reserve" class="w-full sm:w-auto px-8 py-4 bg-tavern-900/80 hover:bg-tavern-800 border-2 border-tavern-700 hover:border-gold-500 text-tavern-100 font-bold tracking-wider uppercase rounded-xl transition-all duration-300 text-center" onclick="playClinkSound()">
+                    <span data-en="Book A Table" data-de="Tisch reservieren">Tisch reservieren</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Tavern Decorative Bottom Wave/Cut -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-10">
+            <svg class="relative block w-full h-[40px] text-tavern-900" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,42.4V0Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- About / Atmosphere Section -->
+    <section id="about" class="py-20 bg-tavern-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left: Historical Collages/Vibe Grid -->
+                <div class="relative order-2 lg:order-1">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <!-- Image 1 -->
+                            <div class="overflow-hidden rounded-2xl border-2 border-tavern-700/60 shadow-xl group">
+                                <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?q=80&w=600&auto=format&fit=crop" alt="Classic German beer pint" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500 filter sepia-[20%]">
+                            </div>
+                            <!-- Image 2 -->
+                            <div class="overflow-hidden rounded-2xl border-2 border-tavern-700/60 shadow-xl group">
+                                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=600&auto=format&fit=crop" alt="Cozy pub setting" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500 filter sepia-[25%]">
+                            </div>
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <!-- Image 3 -->
+                            <div class="overflow-hidden rounded-2xl border-2 border-tavern-700/60 shadow-xl group">
+                                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop" alt="German food schnitzel burger" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500 filter sepia-[10%]">
+                            </div>
+                            <!-- Image 4 -->
+                            <div class="overflow-hidden rounded-2xl border-2 border-tavern-700/60 shadow-xl group">
+                                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=600&auto=format&fit=crop" alt="Vintage rustic environment" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500 filter sepia-[35%]">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative floating stamp of quality -->
+                    <div class="absolute -bottom-6 -right-6 bg-gold-600 text-tavern-950 px-6 py-6 rounded-full font-serif font-black text-center shadow-2xl border-4 border-tavern-900 transform rotate-12 select-none">
+                        <span class="block text-xs uppercase tracking-widest font-sans font-bold">Berlin</span>
+                        <span class="block text-xl leading-none">SEIT 1800+</span>
+                    </div>
+                </div>
+
+                <!-- Right: Story/Vibe Text Content -->
+                <div class="space-y-8 order-1 lg:order-2">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 text-gold-500 text-sm font-bold uppercase tracking-widest">
+                            <span class="h-px w-8 bg-gold-500"></span>
+                            <span data-en="Down-To-Earth Tavern" data-de="Urig & Bodenständig">Urig & Bodenständig</span>
+                        </div>
+                        <h2 class="font-serif text-4xl md:text-5xl font-black text-tavern-100 leading-tight">
+                            <span data-en="Berlin Pub History Alive" data-de="Berliner Geschichte, die man schmeckt">Berliner Geschichte, die man schmeckt</span>
+                        </h2>
+                    </div>
+
+                    <div class="space-y-6 text-tavern-300 leading-relaxed font-light text-base md:text-lg">
+                        <p data-en="Located right near the historic site of Anhalter Bahnhof in Stresemannstraße 37, Stadtklause is a living monument to authentic Berlin-Kreuzberg tavern culture. Stepping through our doors is like taking a trip through time." data-de="Direkt an der historischen Stresemannstraße 37 nahe dem ehemaligen Anhalter Bahnhof gelegen, ist die Stadtklause ein lebendiges Denkmal Altberliner Kneipenkultur. Ein Schritt durch unsere Tür ist wie eine Zeitreise.">
+                            Direkt an der historischen Stresemannstraße 37 nahe dem ehemaligen Anhalter Bahnhof gelegen, ist die Stadtklause ein lebendiges Denkmal Altberliner Kneipenkultur. Ein Schritt durch unsere Tür ist wie eine Zeitreise.
+                        </p>
+                        <p data-en="Our wooden tables, vintage photographs tracing Berlin's rich railway and neighborhood history, and the sound of freshly poured beers capture the ultimate local atmosphere. No pretentions here – just great homemade food, cozy local beers, and welcoming German hospitality." data-de="Unsere Holztische, historischen Fotografien der Berliner Bahn- und Stadtgeschichte sowie das Klirren frisch gezapfter Biere verströmen authentische Berliner Gemütlichkeit. Ohne Schnickschnack – dafür mit ehrlicher Hausmannskost, kühlem Bier und herzlicher Atmosphäre.">
+                            Unsere Holztische, historischen Fotografien der Berliner Bahn- und Stadtgeschichte sowie das Klirren frisch gezapfter Biere verströmen authentische Berliner Gemütlichkeit. Ohne Schnickschnack – dafür mit ehrlicher Hausmannskost, kühlem Bier und herzlicher Atmosphäre.
+                        </p>
+                    </div>
+
+                    <!-- Highlight Highlights Grid -->
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 bg-tavern-800 rounded-lg text-gold-400">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-tavern-100" data-en="Golden Schnitzel" data-de="Knusprige Schnitzel">Knusprige Schnitzel</h4>
+                                <p class="text-xs text-tavern-400" data-en="Pounded thin, fried crispy" data-de="Frisch zubereitet, goldbraun">Frisch zubereitet, goldbraun</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 bg-tavern-800 rounded-lg text-gold-400">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-tavern-100" data-en="Fresh Local Beer" data-de="Frisch Gezapftes">Frisch Gezapftes</h4>
+                                <p class="text-xs text-tavern-400" data-en="Local draft on tap" data-de="Bier vom Fass">Bier vom Fass</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Menu Section -->
+    <section id="menu" class="py-20 bg-tavern-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-gold-500 font-bold uppercase tracking-widest text-sm" data-en="Honest Cuisine" data-de="Ehrliche Küche">Ehrliche Küche</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-black text-tavern-100" data-en="Our Specialities" data-de="Unsere Spezialitäten">Unsere Spezialitäten</h2>
+                <div class="w-24 h-1 bg-gold-600 mx-auto rounded-full"></div>
+                <p class="text-tavern-400 text-sm" data-en="Click on dishes to simulate your perfect tavern dinner basket!" data-de="Klicke auf Gerichte, um deinen perfekten Gasthaus-Wunschkorb zusammenzustellen!">Klicke auf Gerichte, um deinen perfekten Gasthaus-Wunschkorb zusammenzustellen!</p>
+            </div>
+
+            <!-- Tab Buttons for Food vs Drinks -->
+            <div class="flex justify-center mb-12">
+                <div class="inline-flex rounded-xl bg-tavern-900 p-1.5 border border-tavern-800">
+                    <button id="menu-food-tab" onclick="switchMenuTab('food')" class="px-6 py-3 rounded-lg text-sm font-bold tracking-wider uppercase transition-all duration-200 bg-gold-600 text-tavern-950">
+                        <i class="fa-solid fa-utensils mr-2"></i> <span data-en="Food & Classics" data-de="Klassiker & Speisen">Klassiker & Speisen</span>
+                    </button>
+                    <button id="menu-drinks-tab" onclick="switchMenuTab('drinks')" class="px-6 py-3 rounded-lg text-sm font-medium tracking-wider uppercase transition-all duration-200 text-tavern-400 hover:text-tavern-100">
+                        <i class="fa-solid fa-beer-mug-empty mr-2"></i> <span data-en="Draft Beers & Softs" data-de="Fassbiere & Getränke">Fassbiere & Getränke</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Cards Container Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12" id="menu-items-grid">
+                <!-- Javascript will inject the items here based on DE/EN translation dynamically -->
+            </div>
+
+            <!-- Cart Simulator Drawer Indicator / Quick Bar -->
+            <div id="cart-quick-bar" class="mt-12 bg-tavern-900 border border-tavern-800 rounded-2xl p-6 hidden flex-col md:flex-row items-center justify-between gap-4 max-w-4xl mx-auto transition-all duration-300">
+                <div class="flex items-center gap-4">
+                    <div class="p-3 bg-gold-600/10 rounded-xl text-gold-500">
+                        <i class="fa-solid fa-cart-shopping text-2xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-tavern-100 text-lg" data-en="Your Dinner Basket Simulator" data-de="Dein Wunsch-Abendbrot">Dein Wunsch-Abendbrot</h4>
+                        <p class="text-sm text-tavern-400" id="cart-summary-text">0 items selected</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="text-right">
+                        <span class="block text-xs uppercase tracking-wider text-tavern-500" data-en="Est. Price" data-de="Schätzpreis">Schätzpreis</span>
+                        <span class="text-2xl font-black text-gold-400" id="cart-total-price">€0.00</span>
+                    </div>
+                    <button onclick="openCartModal()" class="px-6 py-3 bg-gold-600 hover:bg-gold-500 text-tavern-950 font-black rounded-xl tracking-wider uppercase text-xs transition-colors shadow-lg">
+                        <span data-en="Reserve Table & Dine" data-de="Tisch anfragen & genießen">Tisch anfragen & genießen</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-20 bg-tavern-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <div class="inline-flex justify-center text-gold-500 text-2xl gap-1">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <h2 class="font-serif text-4xl font-black text-tavern-100" data-en="What Berliners & Travelers Say" data-de="Stimmen unserer Gäste">Stimmen unserer Gäste</h2>
+                <p class="text-tavern-400 text-sm max-w-lg mx-auto" data-en="An authentic tavern review snippet from our 2,047 real visitor ratings." data-de="Echte, ungeschönte Auszüge unserer über 2.047 Google-Rezensionen.">Echte, ungeschönte Auszüge unserer über 2.047 Google-Rezensionen.</p>
+            </div>
+
+            <!-- Review Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review Card 1 -->
+                <div class="bg-tavern-950 p-8 rounded-2xl border border-tavern-800 hover:border-tavern-700 transition-all duration-300 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold-500 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-tavern-300 italic text-sm leading-relaxed mb-6" data-en="“Less restaurant and more neighborhood beer hall with a limited menu. Even with a limited menu, food is very good. Schnitzel, meatballs, fried eggs and cold sandwiches are amazing. Cash only!”" data-de="„Eher gemütliche Nachbarschafts-Bierstube als klassisches Restaurant. Die Karte ist klein aber das Essen fantastisch. Schnitzel, Buletten, Spiegeleier. Absolut empfehlenswert. Nur Barzahlung!“">
+                            „Eher gemütliche Nachbarschafts-Bierstube als klassisches Restaurant. Die Karte ist klein aber das Essen fantastisch. Schnitzel, Buletten, Spiegeleier. Absolut empfehlenswert. Nur Barzahlung!“
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-tavern-800">
+                        <div class="w-10 h-10 rounded-full bg-tavern-800 flex items-center justify-center font-bold text-gold-500">SB</div>
+                        <div>
+                            <h4 class="font-bold text-tavern-200 text-xs">Steve Baugh</h4>
+                            <span class="text-[10px] text-tavern-500">Local Guide · 18 Photos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="bg-tavern-950 p-8 rounded-2xl border border-tavern-800 hover:border-tavern-700 transition-all duration-300 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold-500 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-tavern-300 italic text-sm leading-relaxed mb-6" data-en="“A very cool, local place - authentic with no pretensions. This is the kind of place I love stumbling upon when I travel. Been back 3 times. Excellent schnitzel and the beer is fine.”" data-de="„Ein mega cooler, uriger Ort - authentisch und ganz ohne Schnickschnack. Genau das, was man auf Reisen sucht. War schon 3 Mal hier. Geniales Schnitzel und leckeres Bier!“">
+                            „Ein mega cooler, uriger Ort - authentisch und ganz ohne Schnickschnack. Genau das, was man auf Reisen sucht. War schon 3 Mal hier. Geniales Schnitzel und leckeres Bier!“
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-tavern-800">
+                        <div class="w-10 h-10 rounded-full bg-tavern-800 flex items-center justify-center font-bold text-gold-500">MS</div>
+                        <div>
+                            <h4 class="font-bold text-tavern-200 text-xs">Mnoho Spisy</h4>
+                            <span class="text-[10px] text-tavern-500">Local Guide · 719 Photos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="bg-tavern-950 p-8 rounded-2xl border border-tavern-800 hover:border-tavern-700 transition-all duration-300 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-gold-500 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-tavern-300 italic text-sm leading-relaxed mb-6" data-en="“Great atmosphere, friendly staff, fab beers and incredible food. Authentic Berlin vibe. Just remember to bring cash!”" data-de="„Großartige Atmosphäre, freundliches Personal, super Bier und unfassbar leckeres Essen. Echter Berliner Vibe. Denkt unbedingt an Bargeld!“">
+                            „Großartige Atmosphäre, freundliches Personal, super Bier und unfassbar leckeres Essen. Echter Berliner Vibe. Denkt unbedingt an Bargeld!“
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-tavern-800">
+                        <div class="w-10 h-10 rounded-full bg-tavern-800 flex items-center justify-center font-bold text-gold-500">GK</div>
+                        <div>
+                            <h4 class="font-bold text-tavern-200 text-xs">Gila K.</h4>
+                            <span class="text-[10px] text-tavern-500">Google Reviewer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Booking Engine Section -->
+    <section id="reserve" class="py-20 bg-tavern-950 relative border-t border-tavern-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-tavern-900 border-2 border-tavern-800 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+                <!-- Background visual texture -->
+                <div class="absolute -top-32 -left-32 w-64 h-64 bg-gold-600/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-32 -right-32 w-64 h-64 bg-gold-600/10 rounded-full blur-3xl"></div>
+
+                <!-- Section Titles -->
+                <div class="text-center space-y-4 mb-8 relative z-10">
+                    <span class="text-gold-500 font-bold uppercase tracking-widest text-xs" data-en="Secure Your Spot" data-de="Platz sichern">Platz sichern</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-black text-tavern-100" data-en="Book a Cozy Corner" data-de="Einen urigen Tisch reservieren">Einen urigen Tisch reservieren</h2>
+                    <!-- Cash Warn banner inside form -->
+                    <div class="inline-flex items-center gap-2 text-gold-500 bg-tavern-950 border border-gold-500/30 px-4 py-2 rounded-xl text-xs font-semibold mx-auto">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span data-en="Note: We accept CASH ONLY in the tavern!" data-de="Hinweis: Wir akzeptieren im Gasthaus NUR BARZAHLUNG!">Hinweis: Wir akzeptieren im Gasthaus NUR BARZAHLUNG!</span>
+                    </div>
+                </div>
+
+                <!-- Simulation Form -->
+                <form id="reservation-form" onsubmit="handleReservation(event)" class="space-y-6 relative z-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Full Name -->
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-tavern-400 font-bold mb-2" data-en="Your Name" data-de="Dein Name">Dein Name</label>
+                            <input type="text" id="reserve-name" required placeholder="z.B. Max Mustermann" class="w-full bg-tavern-950/80 border border-tavern-700 rounded-xl px-4 py-3.5 text-tavern-100 placeholder-tavern-600 focus:outline-none focus:border-gold-500 transition-colors">
+                        </div>
+                        <!-- Email Address -->
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-tavern-400 font-bold mb-2" data-en="Email Address" data-de="E-Mail-Adresse">E-Mail-Adresse</label>
+                            <input type="email" id="reserve-email" required placeholder="max@beispiel.de" class="w-full bg-tavern-950/80 border border-tavern-700 rounded-xl px-4 py-3.5 text-tavern-100 placeholder-tavern-600 focus:outline-none focus:border-gold-500 transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Date Picker -->
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-tavern-400 font-bold mb-2" data-en="Select Date" data-de="Datum wählen">Datum wählen</label>
+                            <input type="date" id="reserve-date" required class="w-full bg-tavern-950/80 border border-tavern-700 rounded-xl px-4 py-3.5 text-tavern-100 focus:outline-none focus:border-gold-500 transition-colors">
+                        </div>
+                        <!-- Time Picker -->
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-tavern-400 font-bold mb-2" data-en="Select Time" data-de="Uhrzeit wählen">Uhrzeit wählen</label>
+                            <select id="reserve-time" required class="w-full bg-tavern-950/80 border border-tavern-700 rounded-xl px-4 py-3.5 text-tavern-100 focus:outline-none focus:border-gold-500 transition-colors">
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                                <option value="18:00" selected>18:00</option>
+                                <option value="19:00">19:00</option>
+                                <option value="20:00">20:00</option>
+                                <option value="21:00">21:00</option>
+                                <option value="22:00">22:00</option>
+                            </select>
+                        </div>
+                        <!-- Guest count -->
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-tavern-400 font-bold mb-2" data-en="Guests" data-de="Personenanzahl">Personenanzahl</label>
+                            <select id="reserve-guests" required class="w-full bg-tavern-950/80 border border-tavern-700 rounded-xl px-4 py-3.5 text-tavern-100 focus:outline-none focus:border-gold-500 transition-colors">
+                                <option value="1">1 Person</option>
+                                <option value="2" selected>2 Personen</option>
+                                <option value="3">3 Personen</option>
+                                <option value="4">4 Personen</option>
+                                <option value="5">5 Personen</option>
+                                <option value="6">6+ Personen</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dietary Preferences & Notes -->
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-tavern-400 font-bold mb-2" data-en="Special Requests (e.g., Outdoor Table, Highchair)" data-de="Sonderwünsche (z.B. Tisch im Freien, Hochstuhl)">Sonderwünsche (z.B. Tisch im Freien, Hochstuhl)</label>
+                        <textarea id="reserve-notes" rows="3" placeholder="z.B. Gerne einen Platz an den Fenstern mit historischen Fotos..." class="w-full bg-tavern-950/80 border border-tavern-700 rounded-xl px-4 py-3.5 text-tavern-100 placeholder-tavern-600 focus:outline-none focus:border-gold-500 transition-colors"></textarea>
+                    </div>
+
+                    <!-- Submit action button -->
+                    <div class="text-center pt-4">
+                        <button type="submit" class="w-full md:w-auto px-12 py-4 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-tavern-950 font-black rounded-xl tracking-widest uppercase transition-all duration-300 shadow-xl shadow-gold-600/20">
+                            <i class="fa-solid fa-ticket mr-2"></i>
+                            <span data-en="Request Table Reservation" data-de="Tisch-Reservierung anfragen">Tisch-Reservierung anfragen</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Successful Reservation Ticket Block (Hidden at Start) -->
+                <div id="reservation-ticket-box" class="hidden mt-8 border-2 border-dashed border-gold-500/40 bg-tavern-950 rounded-2xl p-6 relative z-20">
+                    <div class="absolute -top-3 -right-3 w-6 h-6 bg-tavern-900 rounded-full"></div>
+                    <div class="absolute -bottom-3 -left-3 w-6 h-6 bg-tavern-900 rounded-full"></div>
+                    <div class="text-center border-b border-tavern-800 pb-4 mb-4">
+                        <div class="w-12 h-12 bg-gold-600/10 text-gold-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-check-circle text-2xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-gold-400" data-en="Reservation Request Generated!" data-de="Tisch-Anfrage erstellt!">Tisch-Anfrage erstellt!</h3>
+                        <p class="text-xs text-tavern-400" data-en="Show this voucher at the bar upon arrival." data-de="Zeige dieses Ticket bei der Ankunft an der Theke vor.">Zeige dieses Ticket bei der Ankunft an der Theke vor.</p>
+                    </div>
+                    <!-- Dynamic details loaded in javascript -->
+                    <div class="grid grid-cols-2 gap-4 text-sm font-medium mb-4">
+                        <div>
+                            <span class="block text-[10px] uppercase tracking-wider text-tavern-500" data-en="Guest Name" data-de="Name des Gasts">Name des Gasts</span>
+                            <span id="ticket-name" class="text-tavern-200">-</span>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] uppercase tracking-wider text-tavern-500" data-en="Date & Time" data-de="Datum & Zeit">Datum & Zeit</span>
+                            <span id="ticket-datetime" class="text-tavern-200">-</span>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] uppercase tracking-wider text-tavern-500" data-en="Party Size" data-de="Personenanzahl">Personenanzahl</span>
+                            <span id="ticket-guests" class="text-tavern-200">-</span>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] uppercase tracking-wider text-tavern-500" data-en="Selected Items Value" data-de="Speisen-Vorwahl">Speisen-Vorwahl</span>
+                            <span id="ticket-food-sum" class="text-tavern-200">-</span>
+                        </div>
+                    </div>
+                    <div class="bg-tavern-900 rounded-lg p-3 text-[11px] text-tavern-400 border border-tavern-800 text-center">
+                        <i class="fa-solid fa-circle-info text-gold-500 mr-1"></i>
+                        <span data-en="We have reserved your draft beer glass. Note that during crowded times table limits of 2h apply. Cash only!" data-de="Wir haben dein Bierglas kaltgestellt. Beachte bitte: Zu Stoßzeiten beträgt die Tischzeit max. 2h. Nur Bargeld!">Wir haben dein Bierglas kaltgestellt. Beachte bitte: Zu Stoßzeiten beträgt die Tischzeit max. 2h. Nur Bargeld!</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Maps & Contact Details -->
+    <section id="contact" class="py-20 bg-tavern-900 border-t border-tavern-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Map / Practical details -->
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <span class="text-gold-500 font-bold uppercase tracking-widest text-sm" data-en="Visit Stadtklause" data-de="Komm vorbei">Komm vorbei</span>
+                        <h2 class="font-serif text-4xl font-black text-tavern-100" data-en="Location & Opening Hours" data-de="Lage & Öffnungszeiten">Lage & Öffnungszeiten</h2>
+                    </div>
+
+                    <!-- Details Box list -->
+                    <div class="space-y-6">
+                        <!-- Address -->
+                        <div class="flex items-start gap-4">
+                            <div class="p-3.5 bg-tavern-950 rounded-xl text-gold-500 border border-tavern-800">
+                                <i class="fa-solid fa-map-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-tavern-100 uppercase tracking-wide text-xs" data-en="Address" data-de="Adresse">Adresse</h4>
+                                <p class="text-tavern-300 mt-1">Stresemannstraße 37, 10963 Berlin, Germany</p>
+                                <p class="text-xs text-tavern-500 mt-1" data-en="(Close to Anhalter Bahnhof S-Bahn & Stresemannstraße Bus)" data-de="(Nahe Anhalter Bahnhof S-Bahn & Bus-Stresemannstraße)">(Nahe Anhalter Bahnhof S-Bahn & Bus-Stresemannstraße)</p>
+                            </div>
+                        </div>
+
+                        <!-- Hours -->
+                        <div class="flex items-start gap-4">
+                            <div class="p-3.5 bg-tavern-950 rounded-xl text-gold-500 border border-tavern-800">
+                                <i class="fa-solid fa-clock text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-tavern-100 uppercase tracking-wide text-xs" data-en="Opening Hours" data-de="Öffnungszeiten">Öffnungszeiten</h4>
+                                <p class="text-tavern-300 mt-1" data-en="Daily: 4:00 PM – 12:00 AM" data-de="Täglich: 16:00 Uhr – 00:00 Uhr">Täglich: 16:00 Uhr – 00:00 Uhr</p>
+                                <p class="text-xs text-green-500 mt-1 font-bold flex items-center gap-1">
+                                    <span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-ping"></span>
+                                    <span data-en="Open Today · Closes 12 am" data-de="Heute geöffnet · Schließt um 00:00">Heute geöffnet · Schließt um 00:00</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="flex items-start gap-4">
+                            <div class="p-3.5 bg-tavern-950 rounded-xl text-gold-500 border border-tavern-800">
+                                <i class="fa-solid fa-phone text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-tavern-100 uppercase tracking-wide text-xs" data-en="Phone Reservations" data-de="Telefonische Reservierung">Telefonische Reservierung</h4>
+                                <p class="text-tavern-300 mt-1 hover:text-gold-400 transition-colors"><a href="tel:+493055642755">+49 30 55642755</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Google Maps link -->
+                    <div>
+                        <a href="https://maps.google.com/?q=Stresemannstraße+37,+10963+Berlin,+Germany" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-tavern-950 hover:bg-tavern-800 border border-tavern-700 hover:border-gold-500 rounded-xl text-sm font-bold text-tavern-200 hover:text-gold-400 transition-all">
+                            <i class="fa-solid fa-compass"></i>
+                            <span data-en="Get Directions on Google Maps" data-de="Route auf Google Maps planen">Route auf Google Maps planen</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Live Vector Mock Map for Aesthetic & Premium looks (Instead of generic iframe) -->
+                <div class="relative bg-tavern-950 p-4 rounded-3xl border-2 border-tavern-800 shadow-2xl overflow-hidden h-96">
+                    <!-- Retro Map Canvas Graphic Simulation -->
+                    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#553c2a_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                    
+                    <!-- Simulating S-Anhalter Bahnhof & Streets with custom SVG design -->
+                    <svg class="w-full h-full text-tavern-800 stroke-tavern-700/50" fill="none">
+                        <!-- Roads grid line -->
+                        <line x1="0" y1="120" x2="500" y2="120" stroke-width="24" class="stroke-tavern-900" />
+                        <line x1="180" y1="0" x2="180" y2="400" stroke-width="28" class="stroke-tavern-900" />
+                        <text x="190" y="40" fill="#cfbc97" font-size="9" font-family="sans-serif" letter-spacing="2">STRESEMANNSTRASSE</text>
+                        <!-- Bahnhof S-Bahn -->
+                        <rect x="20" y="220" width="120" height="80" rx="8" fill="#302118" stroke="#553c2a" />
+                        <text x="30" y="245" fill="#f5efe0" font-size="11" font-weight="bold">S Anhalter Bahnhof</text>
+                        <circle cx="80" cy="275" r="12" fill="#065F46" />
+                        <text x="76" y="279" fill="white" font-size="11" font-weight="bold">S</text>
+                    </svg>
+
+                    <!-- Stadtklause Highlight Pin on Map -->
+                    <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center z-10">
+                        <div class="relative inline-block">
+                            <!-- Glowing background -->
+                            <div class="absolute -inset-2 bg-gold-600 rounded-full blur animate-ping opacity-60"></div>
+                            <!-- Pin body -->
+                            <div class="relative bg-tavern-950 border-2 border-gold-500 text-gold-500 p-3 rounded-full shadow-lg">
+                                <i class="fa-solid fa-beer-mug-empty text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-2 bg-tavern-900/95 border border-gold-500/50 text-gold-400 px-3 py-1 rounded-lg text-xs font-bold shadow-lg">
+                            Stadtklause
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Wunschkorb Modal Drawer (Detailed View of Simulator) -->
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-tavern-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-tavern-900 border border-tavern-700 rounded-3xl max-w-lg w-full p-8 shadow-2xl relative">
+            <button onclick="closeCartModal()" class="absolute top-4 right-4 text-tavern-400 hover:text-gold-500 p-2 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-serif text-3xl font-black text-tavern-100 mb-6 flex items-center gap-3">
+                <i class="fa-solid fa-cart-shopping text-gold-500"></i>
+                <span data-en="Your Meal Selection" data-de="Deine Speise-Auswahl">Deine Speise-Auswahl</span>
+            </h3>
+
+            <!-- Cart details -->
+            <div class="space-y-4 max-h-60 overflow-y-auto mb-6 pr-2" id="cart-modal-items">
+                <!-- Javascript populates items -->
+            </div>
+
+            <!-- Total price calculation & alert cash reminder -->
+            <div class="border-t border-tavern-800 pt-4 mb-6 space-y-3">
+                <div class="flex justify-between items-center">
+                    <span class="text-tavern-300 font-medium" data-en="Estimated Cost" data-de="Voraussichtliche Gesamtsumme">Voraussichtliche Gesamtsumme</span>
+                    <span class="text-3xl font-black text-gold-500" id="cart-modal-total">€0.00</span>
+                </div>
+                <div class="p-3 bg-amber-950/60 border border-gold-600/30 rounded-xl text-xs text-gold-400 font-medium flex gap-2">
+                    <i class="fa-solid fa-triangle-exclamation text-base"></i>
+                    <span data-en="Cash payment only in the pub. Show this voucher or tell our staff upon ordering to get these items fresh!" data-de="Zahlung im Lokal ausschließlich bar. Zeige dieses Ticket einfach unserem Servicepersonal bei der Bestellung!">Zahlung im Lokal ausschließlich bar. Zeige dieses Ticket einfach unserem Servicepersonal bei der Bestellung!</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="closeCartModal()" class="py-3.5 bg-tavern-950 hover:bg-tavern-800 border border-tavern-700 rounded-xl text-sm font-semibold text-tavern-200">
+                    <span data-en="Change Items" data-de="Auswahl ändern">Auswahl ändern</span>
+                </button>
+                <a href="#reserve" onclick="applyCartToReservation()" class="py-3.5 bg-gold-600 hover:bg-gold-500 text-tavern-950 font-bold rounded-xl text-sm text-center shadow-lg shadow-gold-600/20">
+                    <span data-en="Link to Booking" data-de="In Reservierung laden">In Reservierung laden</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application Core Logic -->
+    <script>
+        // Data Structure for Menu Items supporting translation
+        const menuItems = [
+            // FOOD ITEMS
+            {
+                id: 'schnitzel_klassik',
+                category: 'food',
+                title_de: 'Schnitzel mit Bratkartoffeln',
+                title_en: 'Schnitzel with Crispy Home Fries',
+                desc_de: 'Zartes Schweineschnitzel, goldgelb paniert, serviert mit rustikalen Bratkartoffeln und frischem Speck.',
+                desc_en: 'Tender pork schnitzel, golden-breaded, served with rustic skillet-fried potatoes and bacon.',
+                price: 16.50,
+                popular: true,
+                badge_de: 'Beliebt',
+                badge_en: 'Popular'
+            },
+            {
+                id: 'schnitzel_spiegelei',
+                category: 'food',
+                title_de: 'Schnitzel mit Spiegelei',
+                title_en: 'Schnitzel & Fried Egg',
+                desc_de: 'Der absolute Gasthaus-Favorit: Schnitzel mit knusprigen Bratkartoffeln, garniert mit einem Bio-Spiegelei.',
+                desc_en: 'Our absolute pub classic: Golden pork schnitzel with home fries, topped with a fresh fried egg.',
+                price: 18.50,
+                popular: true,
+                badge_de: 'Klassiker',
+                badge_en: 'Classic'
+            },
+            {
+                id: 'strammer_max',
+                category: 'food',
+                title_de: 'Strammer Max',
+                title_en: 'Strammer Max Classic',
+                desc_de: 'Herzhaftes Graubrot bestrichen mit Butter, belegt mit saftigem Schinken und drei Spiegeleiern.',
+                desc_en: 'Savory farmhouse bread layered with butter, premium smoked ham, and three sunny-side-up eggs.',
+                price: 11.50,
+                popular: false
+            },
+            {
+                id: 'three_eggs',
+                category: 'food',
+                title_de: 'Drei Spiegeleier mit Schinken & Brot',
+                title_en: 'Three Fried Eggs with Ham & Bread',
+                desc_de: 'Frisch in der Pfanne zubereitet mit aromatischem Landschinken und knusprigem Hausbrot.',
+                desc_en: 'Freshly prepared in the skillet with rustic local country ham and traditional house sourdough.',
+                price: 9.50,
+                popular: true,
+                badge_de: 'Beliebt',
+                badge_en: 'Popular'
+            },
+            {
+                id: 'buletten',
+                category: 'food',
+                title_de: 'Berliner Buletten mit Kartoffelsalat',
+                title_en: 'Traditional Berlin Meatballs',
+                desc_de: 'Zwei hausgemachte Fleischbuletten nach Oma’s Rezept mit Senf und deftigem warmen Kartoffelsalat.',
+                desc_en: 'Two homemade seasoned meatballs following Grandma\'s recipe, served with warm potato salad.',
+                price: 13.80,
+                popular: false
+            },
+            {
+                id: 'schmalzbrot',
+                category: 'food',
+                title_de: 'Griebenschmalzbrot mit Gewürzgurke',
+                title_en: 'Lard Bread with Pickles',
+                desc_de: 'Kräftiges Landbrot mit würzigem Griebenschmalz und einer original Spreewälder Gurke.',
+                desc_en: 'Crisp sourdough crust served with traditional seasoned lard and authentic Spreewald pickle.',
+                price: 6.00,
+                popular: false
+            },
+
+            // DRINKS ITEMS
+            {
+                id: 'beer_schultheiss',
+                category: 'drinks',
+                title_de: 'Schultheiss Pilsener vom Fass',
+                title_en: 'Schultheiss Pilsener Draft',
+                desc_de: 'Das legendäre Berliner Pilsner – frisch und spritzig direkt vom Zapfhahn serviert.',
+                desc_en: 'The legendary traditional Berlin Pilsner – crisp, fresh, and cold straight from the tap.',
+                price: 4.20,
+                popular: true,
+                badge_de: 'Frisch Gezapft',
+                badge_en: 'On Tap'
+            },
+            {
+                id: 'beer_kindl',
+                category: 'drinks',
+                title_de: 'Berliner Kindl Jubiläums Pilsener',
+                title_en: 'Berliner Kindl Premium',
+                desc_de: 'Ein besonders feinherbes Premium Pilsener mit goldener Farbe und langlebiger Schaumkrone.',
+                desc_en: 'An elegant, finely bitter premium pilsner with a deep golden hue and perfect creamy head.',
+                price: 4.50,
+                popular: false
+            },
+            {
+                id: 'berliner_weisse',
+                category: 'drinks',
+                title_de: 'Berliner Weisse (Rot oder Grün)',
+                title_en: 'Berliner Weisse (Red or Green)',
+                desc_de: 'Der Berliner Sommerklassiker: Sauerbier wahlweise mit süßem Himbeer- oder Waldmeistersirup.',
+                desc_en: 'The historic Berlin summer classic: Sour beer mixed with sweet raspberry or woodruff syrup.',
+                price: 4.80,
+                popular: true,
+                badge_de: 'Spezialität',
+                badge_en: 'Specialty'
+            },
+            {
+                id: 'mineralwater',
+                category: 'drinks',
+                title_de: 'Mineralwasser (Flatsche)',
+                title_en: 'German Sparkling Mineral Water',
+                desc_de: 'Erfrischendes deutsches Mineralwasser aus regionaler Quelle (Flasche).',
+                desc_en: 'Crisp and refreshing German mineral water bottled from a premium regional spring.',
+                price: 3.90,
+                popular: false
+            }
+        ];
+
+        // State Manager Object
+        const state = {
+            lang: 'de',
+            currentTab: 'food',
+            cart: {} // structure: { item_id: quantity }
+        };
+
+        // UI Language Switch Engine
+        const setLanguage = (lang) => {
+            state.lang = lang;
+            
+            // Toggle active classes on buttons (Desktop)
+            const deBtn = document.getElementById('lang-de-btn');
+            const enBtn = document.getElementById('lang-en-btn');
+            if (lang === 'de') {
+                deBtn.classList.add('bg-gold-600', 'text-tavern-950');
+                deBtn.classList.remove('text-tavern-300');
+                enBtn.classList.remove('bg-gold-600', 'text-tavern-950');
+                enBtn.classList.add('text-tavern-300');
+            } else {
+                enBtn.classList.add('bg-gold-600', 'text-tavern-950');
+                enBtn.classList.remove('text-tavern-300');
+                deBtn.classList.remove('bg-gold-600', 'text-tavern-950');
+                deBtn.classList.add('text-tavern-300');
+            }
+
+            // Sync Mobile Switchers
+            document.querySelectorAll('.lang-de-btn-mobile').forEach(btn => {
+                if (lang === 'de') btn.classList.add('bg-gold-600', 'text-tavern-950');
+                else btn.classList.remove('bg-gold-600', 'text-tavern-950');
+            });
+            document.querySelectorAll('.lang-en-btn-mobile').forEach(btn => {
+                if (lang === 'en') btn.classList.add('bg-gold-600', 'text-tavern-950');
+                else btn.classList.remove('bg-gold-600', 'text-tavern-950');
+            });
+
+            // Update DOM translatables
+            document.querySelectorAll('[data-de]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`);
+            });
+
+            // Re-render dynamically translated elements
+            renderMenuItems();
+            updateCartUI();
+        };
+
+        // Menu Tab switcher
+        const switchMenuTab = (tab) => {
+            state.currentTab = tab;
+            const foodTabBtn = document.getElementById('menu-food-tab');
+            const drinksTabBtn = document.getElementById('menu-drinks-tab');
+
+            if (tab === 'food') {
+                foodTabBtn.className = "px-6 py-3 rounded-lg text-sm font-bold tracking-wider uppercase transition-all duration-200 bg-gold-600 text-tavern-950";
+                drinksTabBtn.className = "px-6 py-3 rounded-lg text-sm font-medium tracking-wider uppercase transition-all duration-200 text-tavern-400 hover:text-tavern-100";
+            } else {
+                drinksTabBtn.className = "px-6 py-3 rounded-lg text-sm font-bold tracking-wider uppercase transition-all duration-200 bg-gold-600 text-tavern-950";
+                foodTabBtn.className = "px-6 py-3 rounded-lg text-sm font-medium tracking-wider uppercase transition-all duration-200 text-tavern-400 hover:text-tavern-100";
+            }
+            renderMenuItems();
+        };
+
+        // Render Menu Items dynamically with active state highlights
+        const renderMenuItems = () => {
+            const grid = document.getElementById('menu-items-grid');
+            grid.innerHTML = '';
+
+            const filtered = menuItems.filter(item => item.category === state.currentTab);
+            
+            filtered.forEach(item => {
+                const title = state.lang === 'de' ? item.title_de : item.title_en;
+                const desc = state.lang === 'de' ? item.desc_de : item.desc_en;
+                const qty = state.cart[item.id] || 0;
+                
+                // Badge config
+                let badgeHTML = '';
+                if (item.popular) {
+                    const badgeText = state.lang === 'de' ? item.badge_de : item.badge_en;
+                    badgeHTML = `<span class="bg-gold-600 text-tavern-950 text-[10px] font-black uppercase px-2 py-0.5 rounded-md">${badgeText}</span>`;
+                }
+
+                // Create Item Card elements
+                const card = document.createElement('div');
+                card.className = `bg-tavern-900 border ${qty > 0 ? 'border-gold-500 shadow-lg shadow-gold-500/5' : 'border-tavern-800'} rounded-2xl p-6 hover:border-tavern-700 transition-all duration-300 flex flex-col justify-between`;
+                
+                card.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-serif text-xl font-bold text-tavern-100">${title}</h3>
+                            <div class="flex items-center gap-2">
+                                ${badgeHTML}
+                                <span class="text-lg font-black text-gold-400">€${item.price.toFixed(2)}</span>
+                            </div>
+                        </div>
+                        <p class="text-tavern-400 text-sm font-light leading-relaxed">${desc}</p>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-6 pt-4 border-t border-tavern-800/60">
+                        <span class="text-xs text-tavern-500 font-medium">
+                            ${qty > 0 ? (state.lang === 'de' ? `${qty} ausgewählt` : `${qty} selected`) : ''}
+                        </span>
+                        
+                        <div class="flex items-center gap-2">
+                            ${qty > 0 ? `
+                                <button onclick="changeQty('${item.id}', -1)" class="w-8 h-8 rounded-lg bg-tavern-800 hover:bg-tavern-700 text-tavern-100 font-bold transition-all flex items-center justify-center">
+                                    <i class="fa-solid fa-minus text-xs"></i>
+                                </button>
+                            ` : ''}
+                            
+                            <button onclick="changeQty('${item.id}', 1)" class="px-4 py-2 rounded-lg bg-tavern-950 hover:bg-gold-600 hover:text-tavern-950 border border-tavern-700 hover:border-gold-600 text-tavern-200 text-xs font-bold uppercase transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>${qty > 0 ? qty : (state.lang === 'de' ? 'Hinzufügen' : 'Add')}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        };
+
+        // Handle quantity manipulation in Wunschkorb / Cart Simulator
+        const changeQty = (itemId, change) => {
+            const currentQty = state.cart[itemId] || 0;
+            const targetQty = currentQty + change;
+
+            if (targetQty <= 0) {
+                delete state.cart[itemId];
+            } else {
+                state.cart[itemId] = targetQty;
+            }
+
+            playClinkSound();
+            renderMenuItems();
+            updateCartUI();
+        };
+
+        // Calculate and Update Cart State values in UI
+        const updateCartUI = () => {
+            const keys = Object.keys(state.cart);
+            const totalQty = keys.reduce((sum, key) => sum + state.cart[key], 0);
+            
+            // Total cost estimation
+            const totalPrice = keys.reduce((sum, key) => {
+                const item = menuItems.find(i => i.id === key);
+                return sum + (item ? item.price * state.cart[key] : 0);
+            }, 0);
+
+            const quickBar = document.getElementById('cart-quick-bar');
+            const summaryText = document.getElementById('cart-summary-text');
+            const totalPriceLabel = document.getElementById('cart-total-price');
+
+            if (totalQty > 0) {
+                quickBar.classList.remove('hidden');
+                quickBar.classList.add('flex');
+                
+                if (state.lang === 'de') {
+                    summaryText.textContent = `${totalQty} Gericht(e) ausgewählt – Bereit zum Schlemmen!`;
+                } else {
+                    summaryText.textContent = `${totalQty} item(s) selected – ready for dinner!`;
+                }
+                totalPriceLabel.textContent = `€${totalPrice.toFixed(2)}`;
+            } else {
+                quickBar.classList.add('hidden');
+                quickBar.classList.remove('flex');
+            }
+        };
+
+        // Open detailed view of the simulated cart items
+        const openCartModal = () => {
+            const modal = document.getElementById('cart-modal');
+            const container = document.getElementById('cart-modal-items');
+            container.innerHTML = '';
+
+            let totalPrice = 0;
+            const keys = Object.keys(state.cart);
+
+            keys.forEach(key => {
+                const item = menuItems.find(i => i.id === key);
+                if (!item) return;
+
+                const qty = state.cart[key];
+                const itemTotal = item.price * qty;
+                totalPrice += itemTotal;
+                const title = state.lang === 'de' ? item.title_de : item.title_en;
+
+                const row = document.createElement('div');
+                row.className = "flex justify-between items-center py-2 border-b border-tavern-800/50";
+                row.innerHTML = `
+                    <div>
+                        <span class="font-bold text-tavern-200">${title}</span>
+                        <span class="text-xs text-tavern-500 ml-2">x${qty}</span>
+                    </div>
+                    <span class="text-gold-400 font-bold">€${itemTotal.toFixed(2)}</span>
+                `;
+                container.appendChild(row);
+            });
+
+            document.getElementById('cart-modal-total').textContent = `€${totalPrice.toFixed(2)}`;
+            modal.classList.remove('hidden');
+        };
+
+        const closeCartModal = () => {
+            document.getElementById('cart-modal').classList.add('hidden');
+        };
+
+        // Paste active cart sum directly into reservation notes as requested item summary
+        const applyCartToReservation = () => {
+            const keys = Object.keys(state.cart);
+            let summaryString = '';
+            
+            keys.forEach(key => {
+                const item = menuItems.find(i => i.id === key);
+                if (item) {
+                    summaryString += `${state.cart[key]}x ${item.title_de}, `;
+                }
+            });
+
+            summaryString = summaryString.slice(0, -2);
+            
+            const notesTextarea = document.getElementById('reserve-notes');
+            if (state.lang === 'de') {
+                notesTextarea.value = `Ich möchte folgende Vorauswahl bestellen: ${summaryString}. Bitte Tisch entsprechend herrichten!`;
+            } else {
+                notesTextarea.value = `I would like to pre-order the following selection: ${summaryString}. Please prepare the table!`;
+            }
+
+            closeCartModal();
+            // Scroll user smooth down to reservation form
+            document.getElementById('reserve').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        // Handle Form Submission of simulated reservation engine
+        const handleReservation = (e) => {
+            e.preventDefault();
+            
+            // Gather values
+            const name = document.getElementById('reserve-name').value;
+            const email = document.getElementById('reserve-email').value;
+            const date = document.getElementById('reserve-date').value;
+            const time = document.getElementById('reserve-time').value;
+            const guests = document.getElementById('reserve-guests').value;
+            const notes = document.getElementById('reserve-notes').value;
+
+            // Compute pre-selected food summary text
+            let foodSummary = state.lang === 'de' ? 'Keine Speisen vorausgewählt' : 'No pre-selected food';
+            const keys = Object.keys(state.cart);
+            if (keys.length > 0) {
+                let totalCost = 0;
+                keys.forEach(key => {
+                    const item = menuItems.find(i => i.id === key);
+                    if (item) totalCost += item.price * state.cart[key];
+                });
+                foodSummary = state.lang === 'de' ? `Vorausgewählt (~€${totalCost.toFixed(2)})` : `Pre-selected (~€${totalCost.toFixed(2)})`;
+            }
+
+            // Fill Confirmation Ticket values
+            document.getElementById('ticket-name').textContent = name;
+            document.getElementById('ticket-datetime').textContent = `${date} um ${time} Uhr`;
+            document.getElementById('ticket-guests').textContent = `${guests} ${guests === '1' ? 'Person' : 'Personen'}`;
+            document.getElementById('ticket-food-sum').textContent = foodSummary;
+
+            // Display simulated digital voucher ticket
+            const ticketBox = document.getElementById('reservation-ticket-box');
+            ticketBox.classList.remove('hidden');
+            ticketBox.scrollIntoView({ behavior: 'smooth' });
+
+            // Trigger beautiful sound clink & reset form inputs (to prevent double submissions)
+            playClinkSound();
+            document.getElementById('reservation-form').reset();
+        };
+
+        // Mobile drawer toggles
+        document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Initialize App on load
+        window.onload = () => {
+            setLanguage('de'); // Default language is DE for local Berlin tavern vibe
+        };
+    </script>
+
+    <!-- Footer -->
+    <footer class="bg-tavern-950 text-tavern-400 py-12 border-t border-tavern-900 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <div class="flex justify-center items-center space-x-3 mb-4">
+                <span class="font-serif text-lg font-bold text-tavern-200">Stadtklause Berlin-Kreuzberg</span>
+            </div>
+            <p class="text-xs text-tavern-500 max-w-xl mx-auto leading-relaxed" data-en="This website is a highly customized tribute to the original Stadtklause tavern in Berlin, Germany. Opening times, prices, and facts are sourced directly from historical local reviews and public information guides. All rights belong to original owners." data-de="Diese Webseite ist eine liebevoll gestaltete Hommage an die originale Stadtklause in Berlin. Öffnungszeiten, Rezensionen und Details wurden öffentlich zugänglichen Datenquellen entnommen. Alle Rechte liegen bei den jeweiligen Inhabern.">
+                Diese Webseite ist eine liebevoll gestaltete Hommage an die originale Stadtklause in Berlin. Öffnungszeiten, Rezensionen und Details wurden öffentlich zugänglichen Datenquellen entnommen. Alle Rechte liegen bei den jeweiligen Inhabern.
+            </p>
+            <div class="pt-6 border-t border-tavern-900 flex flex-col sm:flex-row justify-between items-center text-xs text-tavern-600 gap-4">
+                <span data-en="© 2026 Stadtklause-Fanpage. Created with authentic German pub culture." data-de="© 2026 Stadtklause-Fanpage. Erstellt mit Liebe zur traditionellen Kneipenkultur.">© 2026 Stadtklause-Fanpage. Erstellt mit Liebe zur traditionellen Kneipenkultur.</span>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-gold-500 transition-colors" data-en="Privacy Policy" data-de="Datenschutzerklärung">Datenschutzerklärung</a>
+                    <span>·</span>
+                    <a href="#" class="hover:text-gold-500 transition-colors" data-en="Legal Impressum" data-de="Impressum">Impressum</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
